@@ -1,0 +1,115 @@
+table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+table thead {
+  background-color: #3498db;
+  color: white;
+}
+
+table th,
+table td {
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+table tbody tr:hover {
+  background-color: #f1f1f1;
+}
+
+table th {
+  background-color: #2980b9;
+}
+
+table th.sortable:hover {
+  cursor: pointer;
+  background-color: #1abc9c;
+}
+
+table th.sortable::after {
+  content: ' ⇅';
+  font-size: 0.8em;
+  margin-left: 5px;
+}
+
+table th.sorted-asc::after {
+  content: ' ↑';
+}
+
+table th.sorted-desc::after {
+  content: ' ↓';
+}
+
+table caption {
+  caption-side: bottom;
+  text-align: right;
+  font-size: 0.9em;
+  color: #666;
+  margin-top: 10px;
+}
+
+.table-component {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+}
+
+.table-component.action {
+  align-items: flex-end;
+  flex: 0;
+}
+
+.table-component.table {
+  flex: 1;
+}
+
+.table-component.pagination {
+  display: flex;
+  flex: 0;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 0 1rem 0 1rem;
+}
+
+.resizer {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 5px;
+  background: rgba(0, 0, 0, 0.5);
+  cursor: col-resize;
+  user-select: none;
+  touch-action: none;
+}
+
+.resizer.ltr {
+  right: 0;
+}
+
+.resizer.rtl {
+  left: 0;
+}
+
+.resizer.isResizing {
+  background: blue;
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .resizer {
+    opacity: 0;
+  }
+
+  *:hover>.resizer {
+    opacity: 1;
+  }
+}
